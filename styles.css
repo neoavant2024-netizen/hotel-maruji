@@ -1582,16 +1582,18 @@ body.opening-lock { overflow: hidden; }
   .hs-inner { gap: 1.6rem; }
 }
 @media (max-width: 768px) {
-  .hero-slider { height: 640px; }
-  .hs-inner { width: 100%; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; gap: 1rem; padding: 0 1.3rem 10.5rem; }
+  .hero-slider { height: 690px; }
+  /* column-reverse では flex-start が視覚的な下寄せ。カード無しスライドでも
+     テキストが固定ヘッダーに潜らないよう、下寄せ＋上パディングを確保する */
+  .hs-inner { width: 100%; flex-direction: column-reverse; justify-content: flex-start; align-items: stretch; gap: 1rem; padding: 120px 1.3rem 10.5rem; }
   .hs-text { gap: 0.5rem; width: 100%; }
   .hs-title { font-size: 1.55rem; }
   .hs-badge { font-size: 0.78rem; padding: 5px 12px; align-self: flex-start; }
   .hs-catch { letter-spacing: 1.5px; }
-  .hs-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.8; }
+  .hs-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.8; }
   .hs-more { padding: 0.55rem 1.3rem; font-size: 0.88rem; align-self: flex-start; }
   .hs-card { justify-content: center; }
-  .hs-card img { max-height: 170px; transform: rotate(1deg); }
+  .hs-card img { max-height: 150px; transform: rotate(1deg); }
   .hs-arrow { display: none; }
   .hs-cta { gap: 0.6rem; padding: 0 1rem; }
   .hs-cta .btn-lg { padding: 0.8rem 1.1rem; font-size: 0.92rem; }
