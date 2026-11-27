@@ -23,6 +23,7 @@
   <url><loc>https://maruji.info/bento.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://maruji.info/contact.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://maruji.info/access.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://maruji.info/news_banquet_availability/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://maruji.info/news_osechi/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://maruji.info/news_ehomaki/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://maruji.info/news_yuzen/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
