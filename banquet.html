@@ -40,6 +40,21 @@
 
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    /* 宴会場ページのみ：会場紹介エリアを画面左右いっぱいに広げて写真を大きく表示 */
+    #main > .section:first-child > .container {
+      max-width: 100%;
+      padding: 0 24px;
+    }
+    #main > .section:first-child .banquet-slider-container {
+      max-height: 620px;
+    }
+    @media (max-width: 768px) {
+      #main > .section:first-child > .container {
+        padding: 0 12px;
+      }
+    }
+  </style>
 
   <script type="application/ld+json">
 [
