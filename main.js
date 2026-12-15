@@ -397,4 +397,48 @@
   };
 
   initMarujiChatbot();
+
+  /* 全ページ共通：下にスクロールできる余地があるとき右下にSCROLLバーを表示 */
+  const initScrollIndicator = () => {
+    if (document.getElementById('mj-scroll-indicator')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'mj-scroll-indicator';
+    btn.className = 'mj-scroll-indicator';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', '下へスクロール');
+    btn.innerHTML = '<span class="mj-scroll-text">SCROLL</span><span class="mj-scroll-line" aria-hidden="true"></span>';
+    document.body.appendChild(btn);
+
+    const isSubpage = document.body.classList.contains('subpage');
+    const updateScrollIndicator = () => {
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const remaining = docHeight - (scrollY + winHeight);
+      const chatOpen = document.getElementById('mj-chat-window')?.classList.contains('is-open');
+
+      const hasMoreBelow = docHeight > winHeight + 60 && remaining > 70 && !chatOpen;
+      btn.classList.toggle('is-visible', hasMoreBelow);
+      btn.classList.toggle('is-light', !isSubpage && scrollY < 220);
+    };
+
+    btn.addEventListener('click', () => {
+      window.scrollBy({ top: Math.round(window.innerHeight * 0.78), behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', updateScrollIndicator, { passive: true });
+    window.addEventListener('resize', updateScrollIndicator, { passive: true });
+    window.addEventListener('load', updateScrollIndicator, { once: true });
+
+    // チャット開閉に連動して再評価
+    const chatWin = document.getElementById('mj-chat-window');
+    if (chatWin && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(updateScrollIndicator).observe(chatWin, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    updateScrollIndicator();
+  };
+
+  initScrollIndicator();
 })();
