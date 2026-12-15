@@ -1239,6 +1239,20 @@ ul {
   height: 100%;
   object-fit: cover;
 }
+.room-grid-slider-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  aspect-ratio: 4 / 3;
+  background: #f9f9f9;
+}
+.room-grid-slider-container .slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 
 /* --- 新着情報 文字起こし・詳細セクション共通スタイル --- */
