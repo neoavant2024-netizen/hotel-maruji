@@ -41,18 +41,76 @@
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <style>
-    /* 宴会場ページのみ：会場紹介エリアを画面左右いっぱいに広げて写真を大きく表示 */
-    #main > .section:first-child > .container {
-      max-width: 100%;
-      padding: 0 24px;
+    /* 松竹梅 7階のみ：画面左右いっぱいのフルブリード＋左下ドットインジケーター */
+    body.subpage {
+      overflow-x: clip;
     }
-    #main > .section:first-child .banquet-slider-container {
-      max-height: 620px;
+    .shochikubai-fullbleed {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      aspect-ratio: auto;
+      height: clamp(260px, 42vw, 580px);
+      border-radius: 0;
+      box-shadow: none;
+      position: relative;
+      overflow: hidden;
+      background: #1a1a1a;
+      margin-bottom: 1.5rem;
     }
-    @media (max-width: 768px) {
-      #main > .section:first-child > .container {
-        padding: 0 12px;
-      }
+    .shochikubai-fullbleed::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 38%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .shochikubai-slider-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .shochikubai-slider-track .slider-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .shochikubai-slider-track .slider-item.is-active {
+      opacity: 1;
+    }
+    .shochikubai-slider-track .slider-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .shochikubai-dots {
+      position: absolute;
+      left: clamp(18px, 3vw, 44px);
+      bottom: clamp(16px, 2.5vw, 32px);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .shochikubai-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .shochikubai-dot:hover {
+      transform: scale(1.2);
+    }
+    .shochikubai-dot.is-active {
+      background: #d95d16;
+      transform: scale(1.18);
     }
   </style>
 
@@ -157,8 +215,8 @@
         <div class="room-block">
           <h3 class="room-title">松竹梅 7階 <span>(Shochikubai)</span></h3>
           <p class="room-lead"><i class="fas fa-users"></i> 広々とした空間で、様々な用途にご利用いただける大宴会場です。</p>
-          <div class="banquet-slider-container">
-            <div class="auto-slider-track" id="shochikubai-slider">
+          <div class="shochikubai-fullbleed">
+            <div class="shochikubai-slider-track" id="shochikubai-slider">
               <div class="slider-item is-active">
                 <img src="images/shochikubai.jpg" alt="松竹梅 会場風景 1" class="slider-image" loading="lazy">
               </div>
@@ -175,7 +233,43 @@
                 <img src="images/shochikubai_5.jpg" alt="松竹梅 会場風景 5（円卓・紺クロス）" class="slider-image" style="object-position: center 55%;" loading="lazy">
               </div>
             </div>
+            <div class="shochikubai-dots" id="shochikubai-dots" aria-label="松竹梅 スライド切り替え">
+              <button type="button" class="shochikubai-dot is-active" aria-label="写真1を表示"></button>
+              <button type="button" class="shochikubai-dot" aria-label="写真2を表示"></button>
+              <button type="button" class="shochikubai-dot" aria-label="写真3を表示"></button>
+              <button type="button" class="shochikubai-dot" aria-label="写真4を表示"></button>
+              <button type="button" class="shochikubai-dot" aria-label="写真5を表示"></button>
+            </div>
           </div>
+          <script>
+            (function(){
+              var track = document.getElementById('shochikubai-slider');
+              var dotsWrap = document.getElementById('shochikubai-dots');
+              if (!track || !dotsWrap) return;
+              var slides = Array.from(track.children);
+              var dots = Array.from(dotsWrap.children);
+              var idx = 0;
+              var timer = null;
+              function goTo(n) {
+                slides[idx].classList.remove('is-active');
+                if (dots[idx]) dots[idx].classList.remove('is-active');
+                idx = (n + slides.length) % slides.length;
+                slides[idx].classList.add('is-active');
+                if (dots[idx]) dots[idx].classList.add('is-active');
+              }
+              function startTimer() {
+                clearInterval(timer);
+                timer = setInterval(function(){ goTo(idx + 1); }, 3800);
+              }
+              dots.forEach(function(dot, i){
+                dot.addEventListener('click', function(){
+                  goTo(i);
+                  startTimer();
+                });
+              });
+              startTimer();
+            })();
+          </script>
           <div class="room-spec room-spec--mb">
             <p><i class="fas fa-ruler-combined"></i> <strong>面積：</strong> 220㎡</p>
             <p><i class="fas fa-users"></i> <strong>収容人数：</strong> 正餐形式 150名 / 立食 250名</p>
