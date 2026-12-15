@@ -41,14 +41,16 @@
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <style>
-    /* 松竹梅 7階のみ：画面左右いっぱいのフルブリード＋左下ドットインジケーター */
+    /* 宴会場紹介セクション全体（松竹梅・松/竹梅・長生/鶴亀・末広・蓬莱・池上/泉）を同幅に揃えて大きく表示 */
     body.subpage {
       overflow-x: clip;
     }
+    #main > .section:first-child > .container {
+      max-width: min(90vw, 1400px);
+      padding: 0;
+    }
     .shochikubai-fullbleed {
-      width: min(90vw, 1400px);
-      margin-left: 50%;
-      transform: translateX(-50%);
+      width: 100%;
       aspect-ratio: auto;
       height: clamp(280px, 44vw, 600px);
       border-radius: 6px;
@@ -59,10 +61,11 @@
       margin-bottom: 1.5rem;
     }
     @media (max-width: 768px) {
+      #main > .section:first-child > .container {
+        max-width: 100%;
+        padding: 0 15px;
+      }
       .shochikubai-fullbleed {
-        width: 100%;
-        margin-left: 0;
-        transform: none;
         height: clamp(240px, 62vw, 380px);
       }
     }
