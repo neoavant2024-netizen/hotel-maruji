@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="images/maruji_logo.svg" as="image">
   <link rel="preload" href="images/maruji_logo_white.svg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261215b">
+  <link rel="stylesheet" href="styles.css?v=20261215c">
 
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -579,7 +579,7 @@
           desc: '板前が仕上げる会席3コースと、牛もつ鍋・〆ラーメン付きの大皿プラン。10名様以上は送迎バス無料、宿泊パックもあり。幹事様も安心のにぎやかな宴を。',
           price: '会席 4,500円～／大皿 4,000円～・飲み放題 2,500円',
           end: '2026-12-30' },
-        { img: 'images/hero3_osechi_bg.jpg', card: 'images/hero2_osechi.jpg', href: 'news_osechi/',
+        { img: 'images/hero3_osechi_bg.jpg', card: 'images/hero2_osechi.jpg', video: 'videos/osechi_hero.mp4', href: 'news_osechi/',
           badge: '数量限定｜ご予約受付中',
           catch: '新年の食卓に 350年の伝統の味',
           title: '2027年 おせち料理',
@@ -629,7 +629,9 @@
             (sl.price ? '<p class="hs-price">' + sl.price + '</p>' : '') +
             '<span class="hs-more">詳しく見る・ご予約 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
           '</div>' +
-          (sl.card ? '<div class="hs-card"><img src="' + sl.card + '" alt="' + plainTitle + ' 実物写真" loading="lazy"></div>' : '') +
+          (sl.video
+            ? '<div class="hs-card"><video src="' + sl.video + '"' + (sl.card ? ' poster="' + sl.card + '"' : '') + ' autoplay muted loop playsinline preload="metadata" aria-label="' + plainTitle + ' 紹介動画"></video></div>'
+            : (sl.card ? '<div class="hs-card"><img src="' + sl.card + '" alt="' + plainTitle + ' 実物写真" loading="lazy"></div>' : '')) +
           '</div>';
         track.appendChild(a);
         var dot = document.createElement('button');
