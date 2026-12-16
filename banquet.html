@@ -40,6 +40,7 @@
 
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
   <style>
     /* 宴会場紹介セクション全体（松竹梅・松/竹梅・長生/鶴亀・末広・蓬莱・池上/泉）を同幅に揃えて大きく表示 */
     body.subpage {
@@ -123,6 +124,53 @@
     .shochikubai-dot.is-active {
       background: #d95d16;
       transform: scale(1.18);
+    }
+
+    /* 松竹梅 7階 スペック＋平面図 2カラム */
+    .shochikubai-spec-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .shochikubai-spec-layout .room-spec--mb {
+      margin-bottom: 0;
+    }
+    .shochikubai-floorplan {
+      text-align: center;
+    }
+    .shochikubai-floorplan-link {
+      display: block;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e2dcd0;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .shochikubai-floorplan-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+    .shochikubai-floorplan-link img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .shochikubai-floorplan-caption {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .shochikubai-spec-layout {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
     }
   </style>
 
@@ -278,12 +326,20 @@
               startTimer();
             })();
           </script>
-          <div class="room-spec room-spec--mb">
-            <p><i class="fas fa-ruler-combined"></i> <strong>面積：</strong> 220㎡</p>
-            <p><i class="fas fa-users"></i> <strong>収容人数：</strong> 正餐形式 150名 / 立食 250名</p>
-            <p class="note">（シアタースタイル・スクール150名・コの字スタイル・ロの字スタイル対応）</p>
-            <p><i class="fas fa-check-circle"></i> <strong>用途・設備：</strong> 宴会・会議・セミナー・BGM 音響・高速Wifi</p>
-            <p class="room-lead">宇都宮市内でも最大級の広さを誇る大宴会場です。会社全体の忘年会・新年会や祝賀会、立食パーティー、講演会など、100名を超える大型宴会に最適。「松」「竹梅」に分割してのご利用もでき、中規模のご宴会・会議にも柔軟に対応します。</p>
+          <div class="shochikubai-spec-layout">
+            <div class="room-spec room-spec--mb">
+              <p><i class="fas fa-ruler-combined"></i> <strong>面積：</strong> 220㎡</p>
+              <p><i class="fas fa-users"></i> <strong>収容人数：</strong> 正餐形式 150名 / 立食 250名</p>
+              <p class="note">（シアタースタイル・スクール150名・コの字スタイル・ロの字スタイル対応）</p>
+              <p><i class="fas fa-check-circle"></i> <strong>用途・設備：</strong> 宴会・会議・セミナー・BGM 音響・高速Wifi</p>
+              <p class="room-lead">宇都宮市内でも最大級の広さを誇る大宴会場です。会社全体の忘年会・新年会や祝賀会、立食パーティー、講演会など、100名を超える大型宴会に最適。「松」「竹梅」に分割してのご利用もでき、中規模のご宴会・会議にも柔軟に対応します。</p>
+            </div>
+            <div class="shochikubai-floorplan">
+              <a href="images/floorplan_7f.jpg" data-fancybox="floorplan" data-caption="松竹梅 7階平面図" class="shochikubai-floorplan-link" title="クリックして拡大表示">
+                <img src="images/floorplan_7f.jpg" alt="松竹梅 7階平面図" loading="lazy">
+              </a>
+              <p class="shochikubai-floorplan-caption"><i class="fas fa-search-plus" aria-hidden="true"></i> 7階平面図（クリックで拡大）</p>
+            </div>
           </div>
           <div class="room-grid">
             <div class="sub-room">
@@ -536,6 +592,12 @@
     <a class="sc-form" href="/contact.html"><i class="fas fa-envelope" aria-hidden="true"></i>お問い合わせ</a>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script>
+    if (typeof Fancybox !== 'undefined') {
+      Fancybox.bind('[data-fancybox]', {});
+    }
+  </script>
 </body>
 </html>
 
