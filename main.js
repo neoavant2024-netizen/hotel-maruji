@@ -441,4 +441,19 @@
   };
 
   initScrollIndicator();
+
+  /* Folder 1411 アクセス集計ビーコン */
+  try {
+    const payload = JSON.stringify({ site: 'maruji_info', path: location.pathname || '/' });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('https://share.centre-jihei.net/api/public/hp-hit', new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch('https://share.centre-jihei.net/api/public/hp-hit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    }
+  } catch (e) {}
 })();
