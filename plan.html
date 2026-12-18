@@ -54,6 +54,11 @@
 
   <script src="main.js?v=20261215b" defer></script>
   <style>
+    .breadcrumb { padding-top: 0.45rem; }
+    #main > .section:first-child { padding-top: 0.8rem; }
+    .plan-switcher { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 24px; }
+    .plan-switcher a { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #333; border: 1px solid #8c7348; border-radius: 2px; text-decoration: none; padding: 10px 22px; font-size: 0.96rem; min-width: 150px; transition: all 0.25s; }
+    .plan-switcher a:hover, .plan-switcher a.active { background: #8c7348; color: #fff; }
     .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 1000px; margin: 0 auto; }
     .hub-card { background: #fff; border: 1px solid #e2dcd2; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; transition: transform 0.25s, box-shadow 0.25s; }
     .hub-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
@@ -136,6 +141,13 @@
   <main id="main">
     <section class="section">
       <div class="container">
+
+        <div class="plan-switcher">
+          <a href="bounenkai.html">忘年会プラン</a>
+          <a href="shinnenkai.html">新年会プラン</a>
+          <a href="shaonkai.html">謝恩会・卒園パーティー</a>
+          <a href="sotsudan.html">卒団式・壮行会</a>
+        </div>
 
         <div class="hub-grid">
           <article class="hub-card">
