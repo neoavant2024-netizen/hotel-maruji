@@ -243,6 +243,21 @@
         gap: 1.2rem;
       }
     }
+    .sub-room-spec-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .sub-room-spec-layout .sub-room-spec {
+      margin-top: 0;
+    }
+    @media (max-width: 1100px) {
+      .sub-room-spec-layout {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -457,48 +472,60 @@
                 </div>
               </div>
               <p class="shochikubai-floorplan-caption"><i class="fas fa-search-plus" aria-hidden="true"></i> 7階平面図・参考レイアウト（クリックで拡大）</p>
-              <script>
-                (function(){
-                  var wrap = document.getElementById('floorplan-7f-slider');
-                  var track = document.getElementById('floorplan-7f-track');
-                  var dotsWrap = document.getElementById('floorplan-7f-dots');
-                  if (!wrap || !track || !dotsWrap) return;
-                  var slides = Array.from(track.children);
-                  var dots = Array.from(dotsWrap.children);
-                  var idx = 0, timer = null;
-                  function goTo(n) {
-                    slides[idx].classList.remove('is-active');
-                    if (dots[idx]) dots[idx].classList.remove('is-active');
-                    idx = (n + slides.length) % slides.length;
-                    slides[idx].classList.add('is-active');
-                    if (dots[idx]) dots[idx].classList.add('is-active');
-                  }
-                  function startTimer() {
-                    clearInterval(timer);
-                    timer = setInterval(function(){ goTo(idx + 1); }, 3400);
-                  }
-                  dots.forEach(function(dot, i){
-                    dot.addEventListener('click', function(){
-                      goTo(i);
-                      startTimer();
-                    });
-                  });
-                  wrap.addEventListener('mouseenter', function(){ clearInterval(timer); });
-                  wrap.addEventListener('mouseleave', startTimer);
-                  startTimer();
-                })();
-              </script>
             </div>
           </div>
           <div class="room-grid">
             <div class="sub-room">
               <img src="images/matsu.jpg" alt="松 会場風景" class="sub-room-photo" loading="lazy">
               <div class="sub-room-name">松</div>
-              <div class="sub-room-spec">
-                <p><i class="fas fa-ruler-combined"></i> <strong>面積：</strong>86㎡</p>
-                <p><i class="fas fa-users"></i> <strong>収容人数：</strong>正餐形式50名 / 立食60名<br>
-                <span class="note">シアター100名 / スクール50名 / コの字40名 / ロの字50名</span></p>
-                <p><i class="fas fa-check-circle"></i> <strong>用途：</strong>宴会・会議・セミナー・BGM音響・高速Wifi</p>
+              <div class="sub-room-spec-layout">
+                <div class="sub-room-spec">
+                  <p><i class="fas fa-ruler-combined"></i> <strong>面積：</strong>86㎡</p>
+                  <p><i class="fas fa-users"></i> <strong>収容人数：</strong>正餐形式50名 / 立食60名<br>
+                  <span class="note">シアター100名 / スクール50名 / コの字40名 / ロの字50名</span></p>
+                  <p><i class="fas fa-check-circle"></i> <strong>用途：</strong>宴会・会議・セミナー・BGM音響・高速Wifi</p>
+                </div>
+                <div class="shochikubai-floorplan">
+                  <div class="floorplan-slider" id="floorplan-matsu-slider">
+                    <div class="floorplan-slider-track">
+                      <a href="images/layout_matsu_1.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：ロの字" class="floorplan-slide is-active" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_1.jpg" alt="松の間 参考レイアウト ロの字" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_2.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：立食" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_2.jpg" alt="松の間 参考レイアウト 立食" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_3.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：円卓2テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_3.jpg" alt="松の間 参考レイアウト 円卓2テーブル" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_4.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：円卓3テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_4.jpg" alt="松の間 参考レイアウト 円卓3テーブル" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_5.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：円卓4テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_5.jpg" alt="松の間 参考レイアウト 円卓4テーブル" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_6.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：スクール形式" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_6.jpg" alt="松の間 参考レイアウト スクール形式" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_7.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：円卓5テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_7.jpg" alt="松の間 参考レイアウト 円卓5テーブル" loading="lazy">
+                      </a>
+                      <a href="images/layout_matsu_8.jpg" data-fancybox="floorplan-matsu" data-caption="松の間 参考レイアウト：円卓6テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                        <img src="images/layout_matsu_8.jpg" alt="松の間 参考レイアウト 円卓6テーブル" loading="lazy">
+                      </a>
+                    </div>
+                    <div class="floorplan-dots" aria-label="松の間レイアウト切り替え">
+                      <button type="button" class="floorplan-dot is-active" aria-label="ロの字を表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="立食を表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="円卓2テーブルを表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="円卓3テーブルを表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="円卓4テーブルを表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="スクール形式を表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="円卓5テーブルを表示"></button>
+                      <button type="button" class="floorplan-dot" aria-label="円卓6テーブルを表示"></button>
+                    </div>
+                  </div>
+                  <p class="shochikubai-floorplan-caption"><i class="fas fa-search-plus" aria-hidden="true"></i> 参考レイアウト（クリックで拡大）</p>
+                </div>
               </div>
             </div>
             <div class="sub-room">
@@ -754,6 +781,34 @@
     if (typeof Fancybox !== 'undefined') {
       Fancybox.bind('[data-fancybox]', {});
     }
+    document.querySelectorAll('.floorplan-slider').forEach(function(wrap){
+      var track = wrap.querySelector('.floorplan-slider-track');
+      var dotsWrap = wrap.querySelector('.floorplan-dots');
+      if (!track || !dotsWrap) return;
+      var slides = Array.from(track.children);
+      var dots = Array.from(dotsWrap.children);
+      var idx = 0, timer = null;
+      function goTo(n) {
+        slides[idx].classList.remove('is-active');
+        if (dots[idx]) dots[idx].classList.remove('is-active');
+        idx = (n + slides.length) % slides.length;
+        slides[idx].classList.add('is-active');
+        if (dots[idx]) dots[idx].classList.add('is-active');
+      }
+      function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(function(){ goTo(idx + 1); }, 3400);
+      }
+      dots.forEach(function(dot, i){
+        dot.addEventListener('click', function(){
+          goTo(i);
+          startTimer();
+        });
+      });
+      wrap.addEventListener('mouseenter', function(){ clearInterval(timer); });
+      wrap.addEventListener('mouseleave', startTimer);
+      startTimer();
+    });
   </script>
 </body>
 </html>
