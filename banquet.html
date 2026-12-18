@@ -166,6 +166,77 @@
       color: var(--color-primary);
       font-weight: 500;
     }
+    /* 7階平面図・レイアウト参考 自動スライダー */
+    .floorplan-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e2dcd0;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .floorplan-slider-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .floorplan-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 8px 26px;
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .floorplan-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .floorplan-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .floorplan-dots {
+      position: absolute;
+      left: 14px;
+      bottom: 9px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+    .floorplan-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(63, 103, 76, 0.28);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .floorplan-dot:hover {
+      transform: scale(1.25);
+    }
+    .floorplan-dot.is-active {
+      background: #d95d16;
+      transform: scale(1.25);
+    }
     @media (max-width: 900px) {
       .shochikubai-spec-layout {
         grid-template-columns: 1fr;
@@ -339,10 +410,84 @@
               <p class="room-lead">宇都宮市内でも最大級の広さを誇る大宴会場です。会社全体の忘年会・新年会や祝賀会、立食パーティー、講演会など、100名を超える大型宴会に最適。「松」「竹梅」に分割してのご利用もでき、中規模のご宴会・会議にも柔軟に対応します。</p>
             </div>
             <div class="shochikubai-floorplan">
-              <a href="images/floorplan_7f.jpg" data-fancybox="floorplan" data-caption="松竹梅 7階平面図" class="shochikubai-floorplan-link" title="クリックして拡大表示">
-                <img src="images/floorplan_7f.jpg" alt="松竹梅 7階平面図" loading="lazy">
-              </a>
-              <p class="shochikubai-floorplan-caption"><i class="fas fa-search-plus" aria-hidden="true"></i> 7階平面図（クリックで拡大）</p>
+              <div class="floorplan-slider" id="floorplan-7f-slider">
+                <div class="floorplan-slider-track" id="floorplan-7f-track">
+                  <a href="images/floorplan_7f.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅 7階平面図" class="floorplan-slide is-active" title="クリックして拡大表示">
+                    <img src="images/floorplan_7f.jpg" alt="松竹梅 7階平面図" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_1.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：スクール形式" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_1.jpg" alt="松竹梅の間 参考レイアウト スクール形式" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_2.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓13テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_2.jpg" alt="松竹梅の間 参考レイアウト 円卓13テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_3.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓12テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_3.jpg" alt="松竹梅の間 参考レイアウト 円卓12テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_4.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓11テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_4.jpg" alt="松竹梅の間 参考レイアウト 円卓11テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_5.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓10テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_5.jpg" alt="松竹梅の間 参考レイアウト 円卓10テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_6.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓9テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_6.jpg" alt="松竹梅の間 参考レイアウト 円卓9テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_7.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓8テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_7.jpg" alt="松竹梅の間 参考レイアウト 円卓8テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_8.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓7テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_8.jpg" alt="松竹梅の間 参考レイアウト 円卓7テーブル" loading="lazy">
+                  </a>
+                  <a href="images/layout_7f_9.jpg" data-fancybox="floorplan-7f" data-caption="松竹梅の間 参考レイアウト：円卓6テーブル" class="floorplan-slide" title="クリックして拡大表示">
+                    <img src="images/layout_7f_9.jpg" alt="松竹梅の間 参考レイアウト 円卓6テーブル" loading="lazy">
+                  </a>
+                </div>
+                <div class="floorplan-dots" id="floorplan-7f-dots" aria-label="7階平面図・レイアウト切り替え">
+                  <button type="button" class="floorplan-dot is-active" aria-label="7階平面図を表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="スクール形式を表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓13テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓12テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓11テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓10テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓9テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓8テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓7テーブルを表示"></button>
+                  <button type="button" class="floorplan-dot" aria-label="円卓6テーブルを表示"></button>
+                </div>
+              </div>
+              <p class="shochikubai-floorplan-caption"><i class="fas fa-search-plus" aria-hidden="true"></i> 7階平面図・参考レイアウト（クリックで拡大）</p>
+              <script>
+                (function(){
+                  var wrap = document.getElementById('floorplan-7f-slider');
+                  var track = document.getElementById('floorplan-7f-track');
+                  var dotsWrap = document.getElementById('floorplan-7f-dots');
+                  if (!wrap || !track || !dotsWrap) return;
+                  var slides = Array.from(track.children);
+                  var dots = Array.from(dotsWrap.children);
+                  var idx = 0, timer = null;
+                  function goTo(n) {
+                    slides[idx].classList.remove('is-active');
+                    if (dots[idx]) dots[idx].classList.remove('is-active');
+                    idx = (n + slides.length) % slides.length;
+                    slides[idx].classList.add('is-active');
+                    if (dots[idx]) dots[idx].classList.add('is-active');
+                  }
+                  function startTimer() {
+                    clearInterval(timer);
+                    timer = setInterval(function(){ goTo(idx + 1); }, 3400);
+                  }
+                  dots.forEach(function(dot, i){
+                    dot.addEventListener('click', function(){
+                      goTo(i);
+                      startTimer();
+                    });
+                  });
+                  wrap.addEventListener('mouseenter', function(){ clearInterval(timer); });
+                  wrap.addEventListener('mouseleave', startTimer);
+                  startTimer();
+                })();
+              </script>
             </div>
           </div>
           <div class="room-grid">
