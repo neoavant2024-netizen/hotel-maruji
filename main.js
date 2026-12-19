@@ -109,7 +109,7 @@
         options: MENU_OPTIONS
       },
       plan: {
-        html: '<strong>【季節の宴会プラン】</strong><br>• <strong>忘年会</strong>（11/16〜12/30）：会席 4,500円～／大皿 4,000円～<br>• <strong>新年会</strong>（1/2〜2/28）：会席 4,500円～／大皿 4,000円～<br>• <strong>飲み放題（2時間）</strong>：お1人様 2,500円<br>• <strong>謝恩会・卒団式</strong>：大人 6,000円（お子様料金あり）',
+        html: '<strong>【季節の宴会プラン】</strong><br>• <strong>忘年会</strong>（11/16〜12/28）：会席 4,500円～／大皿 4,000円～<br>• <strong>新年会</strong>（1/2〜2/28）：会席 4,500円～／大皿 4,000円～<br>• <strong>飲み放題（2時間）</strong>：お1人様 2,500円<br>• <strong>謝恩会・卒団式</strong>：大人 6,000円（お子様料金あり）',
         links: [
           { label: '宴会プラン一覧を見る', href: '/plan.html' },
           { label: '忘年会プランの詳細', href: '/bounenkai.html' },
