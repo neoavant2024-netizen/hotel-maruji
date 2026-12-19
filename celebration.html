@@ -79,25 +79,20 @@
       box-shadow: 0 3px 10px rgba(179,27,72,0.25);
     }
 
-    /* 祝会席 1枚切り替えスライダー（松竹梅スタイル） */
-    .celeb-hero-slider {
-      position: relative;
+    /* 祝会席 スライダー（伊豆赤沢迎賓館スタイル：2秒クロスフェード＋Ken Burnsズーム＋1/3 < >） */
+    .celeb-hero-wrap {
       width: 100%;
       max-width: 760px;
       margin: 0 auto 3rem;
+    }
+    .celeb-hero-slider {
+      position: relative;
+      width: 100%;
       aspect-ratio: 5 / 4;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
       background: #f5f2eb;
-    }
-    .celeb-hero-slider::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 32%);
-      pointer-events: none;
-      z-index: 2;
     }
     .celeb-hero-track {
       position: relative;
@@ -108,47 +103,70 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.9s ease;
+      z-index: 1;
+      transition: opacity 2s ease-in-out;
     }
     .celeb-hero-slide.is-active {
       opacity: 1;
+      z-index: 2;
+    }
+    .celeb-hero-slide.is-leaving {
+      opacity: 0;
+      z-index: 1;
     }
     .celeb-hero-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transform: scale(1);
     }
-    .celeb-hero-dots {
-      position: absolute;
-      left: 20px;
-      bottom: 18px;
-      z-index: 5;
+    .celeb-hero-slide.is-active img,
+    .celeb-hero-slide.is-leaving img {
+      animation: celebKenBurns 12s linear forwards;
+    }
+    @keyframes celebKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .celeb-hero-nav {
       display: flex;
       align-items: center;
       gap: 12px;
+      margin-top: 12px;
+      padding-left: 2px;
     }
-    .celeb-hero-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
+    .celeb-hero-counter {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: #8c8275;
+      letter-spacing: 0.12em;
+      min-width: 36px;
+    }
+    .celeb-hero-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .celeb-hero-arrow {
+      width: 28px;
+      height: 28px;
       border: none;
-      padding: 0;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      background: transparent;
+      color: #9e9589;
       cursor: pointer;
-      transition: background 0.25s ease, transform 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
-    .celeb-hero-dot:hover {
-      transform: scale(1.2);
-    }
-    .celeb-hero-dot.is-active {
-      background: #d95d16;
-      transform: scale(1.18);
+    .celeb-hero-arrow:hover {
+      color: #4a3c31;
     }
     @media (max-width: 768px) {
-      .celeb-hero-slider { margin-bottom: 2rem; border-radius: 10px; }
-      .celeb-hero-dots { left: 14px; bottom: 12px; gap: 10px; }
+      .celeb-hero-wrap { margin-bottom: 2rem; }
+      .celeb-hero-slider { border-radius: 8px; }
     }
 
     /* ページヘッダー「お祝いプラン」を赤色に、サブナビ下の余白を狭く調整 */
@@ -493,51 +511,60 @@
           </p>
         </div>
 
-        <!-- 祝会席 1枚切り替えスライダー -->
-        <div class="celeb-hero-slider" aria-label="祝会席料理イメージ">
-          <div class="celeb-hero-track" id="celeb-hero-track">
-            <div class="celeb-hero-slide is-active">
-              <img src="images/celebration_kaiseki_1.jpg?v=20261216" alt="ホテル丸治 祝会席料理 1">
-            </div>
-            <div class="celeb-hero-slide">
-              <img src="images/celebration_kaiseki_2.jpg?v=20261216" alt="ホテル丸治 祝会席料理 2">
-            </div>
-            <div class="celeb-hero-slide">
-              <img src="images/celebration_kaiseki_3.jpg?v=20261216" alt="ホテル丸治 祝会席料理 3">
+        <!-- 祝会席 1枚切り替えスライダー（クロスフェード＋Ken Burnsズーム） -->
+        <div class="celeb-hero-wrap" aria-label="祝会席料理イメージ">
+          <div class="celeb-hero-slider">
+            <div class="celeb-hero-track" id="celeb-hero-track">
+              <div class="celeb-hero-slide is-active">
+                <img src="images/celebration_kaiseki_1.jpg?v=20261216" alt="ホテル丸治 祝会席料理 1">
+              </div>
+              <div class="celeb-hero-slide">
+                <img src="images/celebration_kaiseki_2.jpg?v=20261216" alt="ホテル丸治 祝会席料理 2">
+              </div>
+              <div class="celeb-hero-slide">
+                <img src="images/celebration_kaiseki_3.jpg?v=20261216" alt="ホテル丸治 祝会席料理 3">
+              </div>
             </div>
           </div>
-          <div class="celeb-hero-dots" id="celeb-hero-dots" aria-label="祝会席写真切り替え">
-            <button type="button" class="celeb-hero-dot is-active" aria-label="写真1を表示"></button>
-            <button type="button" class="celeb-hero-dot" aria-label="写真2を表示"></button>
-            <button type="button" class="celeb-hero-dot" aria-label="写真3を表示"></button>
+          <div class="celeb-hero-nav">
+            <span class="celeb-hero-counter" id="celeb-hero-counter">1 / 3</span>
+            <div class="celeb-hero-arrows">
+              <button type="button" class="celeb-hero-arrow" id="celeb-hero-prev" aria-label="前の写真へ">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="celeb-hero-arrow" id="celeb-hero-next" aria-label="次の写真へ">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
           </div>
         </div>
         <script>
           (function(){
             var track = document.getElementById('celeb-hero-track');
-            var dotsWrap = document.getElementById('celeb-hero-dots');
-            if (!track || !dotsWrap) return;
+            var counter = document.getElementById('celeb-hero-counter');
+            var prevBtn = document.getElementById('celeb-hero-prev');
+            var nextBtn = document.getElementById('celeb-hero-next');
+            if (!track) return;
             var slides = Array.from(track.children);
-            var dots = Array.from(dotsWrap.children);
             var idx = 0;
             var timer = null;
             function goTo(n) {
-              slides[idx].classList.remove('is-active');
-              if (dots[idx]) dots[idx].classList.remove('is-active');
+              var prevIdx = idx;
               idx = (n + slides.length) % slides.length;
+              if (prevIdx === idx) return;
+              slides.forEach(function(s){ s.classList.remove('is-leaving'); });
+              slides[prevIdx].classList.remove('is-active');
+              slides[prevIdx].classList.add('is-leaving');
+              void slides[idx].offsetWidth;
               slides[idx].classList.add('is-active');
-              if (dots[idx]) dots[idx].classList.add('is-active');
+              if (counter) counter.textContent = (idx + 1) + ' / ' + slides.length;
             }
             function startTimer() {
               clearInterval(timer);
-              timer = setInterval(function(){ goTo(idx + 1); }, 3800);
+              timer = setInterval(function(){ goTo(idx + 1); }, 4500);
             }
-            dots.forEach(function(dot, i){
-              dot.addEventListener('click', function(){
-                goTo(i);
-                startTimer();
-              });
-            });
+            if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(idx - 1); startTimer(); });
+            if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(idx + 1); startTimer(); });
             startTimer();
           })();
         </script>
