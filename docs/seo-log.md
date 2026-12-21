@@ -8,6 +8,7 @@
 
 - 施策前に全ページ監査（title/description/canonical/JSON-LD/sitemap 突合）を行う。別端末の並行編集でバグが混入しやすい
 - canonical は全ページ「自分自身」を指すこと（コピー元の URL が残る事故が2回発生: food.html→food_august、food_september→food_august、news_osechi→news_sake）
+- **URL は拡張子なしで書く**（canonical・og:url・構造化データ・sitemap・_redirects の転送先）。Cloudflare Pages が `xxx.html` を `/xxx` へ 308 で転送するため。例: `https://maruji.info/banquet`。ページ内の相対リンク（`banquet.html`）は転送で届くのでそのままでよい
 - 新ページ追加時は sitemap.xml への登録とパンくず（BreadcrumbList）を忘れない
 - 画像は 1MB 超を目安に圧縮（quality 85・最大1600px）。参照側の ?v= を上げる
 - Search Console の sitemap 送信・インデックス登録リクエストはユーザー側の作業
@@ -55,6 +56,11 @@
 ### バグ修正
 - contact.html：`?plan=` でプラン名を本文に自動で入れる処理が、文字列の中に改行がそのまま入った構文エラーで**まったく動いていなかった**。`\n` に直した（全プランのページからの問い合わせに影響していた）
 
+### 技術的な修正（サイト全体）
+- Cloudflare Pages は `banquet.html` → `/banquet` のように **.html 付きの URL を 308 で転送**している。ところが全ページの canonical・og:url・構造化データ・sitemap.xml が転送元の `.html` を指していた（正規の URL が転送される、という食い違った合図）。106 か所を転送先の拡張子なしの URL にそろえた
+- _redirects の旧プランページの転送先も拡張子なしにして、二段の転送をなくした
+- 導入スクリプト（tools/gtm_install.py）のフォーム送信後の移動先も `https://maruji.info/thanks` に
+
 ### 点検
 - 全35ページ：canonical・sitemap の突合・JSON-LD の解析・インラインのスクリプトの構文（node --check）・内部リンク切れ → 問題なし
 - 残りの軽い指摘：news_matsuri・news_sake の説明文が短い（25・30字）。celebration_chouju・hatsuzekku の説明文がやや長い（135字前後）
@@ -71,3 +77,4 @@
 8. **被リンク**: 宇都宮観光系サイト・商工会議所・ぐるなび等への掲載状況確認
 9. **歓送迎会のページ**（ラウンド2で追加）: 1月中に公開。需要は2〜4月。プラン内容はホテルから入手
 10. **news_matsuri・news_sake の説明文を拡充**（ラウンド2の点検で検出）
+11. **ページ内リンクの拡張子なし化**: 相対リンク（`banquet.html`）は毎回 308 を1回はさむ。別端末の編集と食い違わないよう、一度に全ページを直す時期を決めてから行う

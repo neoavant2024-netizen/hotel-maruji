@@ -26,7 +26,7 @@ BODY = f'''  <!-- Google Tag Manager (noscript) -->
 '''
 GA4_RE = re.compile(r'[ \t]*<!-- Google tag \(gtag\.js\) -->\s*<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-JS5925492F"></script>\s*<script>[\s\S]*?</script>\n')
 CLARITY_RE = re.compile(r'[ \t]*<!-- Microsoft Clarity -->\s*<script type="text/javascript">\s*\(function\(c,l,a,r,i,t,y\)[\s\S]*?</script>\n')
-NEXT = '<input type="hidden" name="_next" value="https://maruji.info/thanks.html">'
+NEXT = '<input type="hidden" name="_next" value="https://maruji.info/thanks">'
 
 pages = sorted(glob.glob("*.html") + glob.glob("news_*/index.html"))
 problems = []
