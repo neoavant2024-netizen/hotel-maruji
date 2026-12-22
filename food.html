@@ -19,16 +19,16 @@
     })(window, document, "clarity", "script", "vqbc1qlo48");
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="宇都宮で和食・日本料理の会席なら東武宇都宮駅前のホテル丸治。板前が毎月おしながきを書き替える月替わり会席4,500円・5,500円・6,500円の3コースと、大皿料理・立食プランをご用意。ご宴会・ご会食・ご法要に。">
-  <meta name="keywords" content="宇都宮 和食,宇都宮 日本料理,宇都宮 会席料理,宇都宮 宴会料理,宇都宮 和食 個室,東武宇都宮駅前,ホテル丸治">
+  <meta name="description" content="宇都宮・ホテル丸治の1月（睦月）の会席料理。4,500円・5,500円・6,500円の3コース。寒鰆利休焼きや白子真丈天衣揚げ、とちぎ和牛すき鍋・ゆめポーク霙鍋など、新春の旬を味わう本格和食です。">
+  <meta name="keywords" content="宇都宮ホテル丸治,1月 会席料理,睦月,新年会 料理,宇都宮和食,宴会料理,東武宇都宮駅前">
 
-  <title>宇都宮の和食・会席料理｜月替わり3コース4,500円〜｜ホテル丸治</title>
-  <link rel="canonical" href="https://maruji.info/food">
-  <meta property="og:title" content="宇都宮の和食・会席料理｜月替わり3コース4,500円〜｜ホテル丸治">
-  <meta property="og:description" content="宇都宮で和食・日本料理の会席なら東武宇都宮駅前のホテル丸治。板前が毎月おしながきを書き替える月替わり会席4,500円・5,500円・6,500円の3コースと、大皿料理・立食プランをご用意。ご宴会・ご会食・ご法要に。">
+  <title>会席料理・ご宴会のお料理｜宇都宮の宴会 ホテル丸治</title>
+  <link rel="canonical" href="https://maruji.info/food.html">
+  <meta property="og:title" content="会席料理・ご宴会のお料理｜宇都宮の宴会 ホテル丸治">
+  <meta property="og:description" content="宇都宮・ホテル丸治の1月（睦月）の会席料理。4,500円・5,500円・6,500円の3コースを写真とともにお届けします。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://maruji.info/food">
-  <meta property="og:image" content="https://maruji.info/images/legacy_hero.jpg">
+  <meta property="og:url" content="https://maruji.info/food.html">
+  <meta property="og:image" content="https://maruji.info/images/jan_6500_0.jpg">
   <meta property="og:site_name" content="ホテル丸治">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.jpg?v=2">
@@ -42,7 +42,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
   <script src="main.js?v=20261215b" defer></script>
-  <script src="track.js?v=20261221" defer></script>
 
   <style>
     .detailed-menu {
@@ -75,6 +74,102 @@
       .detailed-menu dt {
         margin-top: 8px;
       }
+    }
+
+    /* celebration.html 準拠：2秒クロスフェード＋Ken Burnsズーム＋1/N < > UI */
+    .food-kb-wrap {
+      width: 100%;
+    }
+    .food-kb-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      background: #1a1a1a;
+    }
+    .food-kb-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .food-kb-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 2s ease-in-out;
+    }
+    .food-kb-slide.is-active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .food-kb-slide.is-leaving {
+      opacity: 0;
+      z-index: 1;
+    }
+    .food-kb-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1);
+    }
+    .food-kb-slide.is-active img,
+    .food-kb-slide.is-leaving img {
+      animation: foodKenBurns 12s linear forwards;
+    }
+    @keyframes foodKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .food-kb-slide .slider-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
+      color: #fff;
+      padding: 22px 14px 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .food-kb-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding-left: 2px;
+    }
+    .food-kb-counter {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: #8c8275;
+      letter-spacing: 0.12em;
+      min-width: 36px;
+    }
+    .food-kb-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .food-kb-arrow {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: #9e9589;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+    .food-kb-arrow:hover {
+      color: #4a3c31;
     }
   </style>
 </head>
@@ -125,7 +220,7 @@
   <section class="page-header">
     <div class="container">
       <h1 class="section-title">お料理<span>Catering & Menus</span></h1>
-      <p class="page-header-lead">宇都宮での宴会・会議・ご法要に合わせた様々なお料理プランをご用意しております。月替わりの会席料理から大皿料理・立食ブッフェまで、ご予算とご人数に応じてお選びいただけます。</p>
+      <p class="page-header-lead">宇都宮での新年会・ご会食・ご慶事・ご法要に。寒鰆利休焼きや白子真丈天衣揚げ、とちぎ和牛すき鍋・ゆめポーク霙鍋など、新春の旬を味わう1月（睦月）の会席料理をご紹介します。</p>
     </div>
   </section>
 
@@ -141,62 +236,69 @@
       </p>
       <p class="food-intro-text">
         ホテル丸治の会席料理は、お1人様4,500円・5,500円・6,500円の3コース。おしながきは毎月替わり、その季節いちばんの食材を板前が吟味して仕上げます。<br>
-        宇都宮での忘年会・新年会・歓送迎会などのご宴会はもちろん、ご接待・ご慶事・ご法要のお席まで、同じ会場でお料理の格を選べるのがホテルならではの魅力です。<br>
         季節の<a href="plan.html">宴会プラン一覧</a>、会場の詳細は<a href="banquet.html">宴会場・会議室のご案内</a>をあわせてご覧ください。
       </p>
-            <div style="text-align: center; margin-top: 15px; margin-bottom: 30px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-        <a href="food_january.html" style="display: inline-block; padding: 10px 20px; background-color: #921E2C; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s;">▶ 1月（睦月）の会席料理はこちら</a>
+      <div style="text-align: center; margin-top: 15px; margin-bottom: 30px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <a href="food_november.html" style="display: inline-block; padding: 10px 20px; background-color: #921E2C; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s;">▶ 11月（霜月）の会席料理はこちら</a>
         <a href="food_october.html" style="display: inline-block; padding: 10px 20px; background-color: #666; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s;">▶ 10月（神無月）の会席料理はこちら</a>
         <a href="food_september.html" style="display: inline-block; padding: 10px 20px; background-color: #666; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s;">▶ 9月（長月）の会席料理はこちら</a>
       </div>
-
     </section>
 
-            <section class="section kaiseki-section">
-      
-            <!-- Zigzag 1: Kaiseki 6500 -->
+    <section class="section kaiseki-section">
+
+      <!-- Zigzag 1: Kaiseki 6500 -->
       <div class="zigzag-row">
         <div class="zigzag-image">
-          <div class="auto-slider-container">
-            <div class="auto-slider-track" id="kaiseki-slider-6500">
-              <div class="slider-item">
-                <img src="images/nov_6500_0.jpg" alt="会席 6500円" class="slider-image" loading="lazy">
+          <div class="food-kb-wrap" data-kb-slider>
+            <div class="food-kb-slider">
+              <div class="food-kb-track">
+                <div class="food-kb-slide is-active">
+                  <img src="images/jan_6500_0.jpg" alt="1月 会席料理 6,500円">
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_1.jpg" alt="箸附">
+                  <div class="slider-caption"><strong>箸附</strong> 柚子胡麻豆腐 美味出汁 蒸し雲丹 とびこ 一文字柚子</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_2.jpg" alt="前菜七種">
+                  <div class="slider-caption"><strong>前菜七種</strong> 二色玉子 数の子煮凝り 鶏と芹甘酒衣 烏賊蕗味噌焼 淡雪真丈 金時人参卵糖 金柑菊花寄せ</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_3.jpg" alt="向附">
+                  <div class="slider-caption"><strong>向附</strong> 季節の御造り あしらい一式</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_4.jpg" alt="焼肴">
+                  <div class="slider-caption"><strong>焼肴</strong> 寒鰆利休焼き 寒椿百合根 はじかみ 雪輪大根風呂吹 慈姑煎餅</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_6.jpg" alt="台物">
+                  <div class="slider-caption"><strong>台物</strong> とちぎ和牛 すき鍋仕立（白菜 白葱 春菊 葛切り 榎茸 椎茸 人参 焼豆腐）</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_5.jpg" alt="油物">
+                  <div class="slider-caption"><strong>油物</strong> 白子真丈 蟹 天衣揚げ（南瓜 蓮根 青味）</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_7.jpg" alt="食事">
+                  <div class="slider-caption"><strong>食事</strong> 寒鰆と青葱と薄揚げの炊き込み御飯 香の物 赤出汁</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_6500_8.jpg" alt="水物">
+                  <div class="slider-caption"><strong>水物</strong> 林檎プリン 旬の果物</div>
+                </div>
               </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_1.jpg" alt="箸附" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>箸附</strong> 花椰菜豆腐 美味出汁 とびこ キャビア 酢橘</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_2.jpg" alt="前菜七種" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>前菜七種</strong> 諸子甘露煮 焼海老酪乳寄せ 赤蕪棒寿司 唐草卯 石橋牛蒡牛肉錦込み 穴子博多 鮟肝寄 黄身梵酢掛け</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_3.jpg" alt="向附" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>向附</strong> 季節の御造り</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_4.jpg" alt="凌ぎ" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>凌ぎ</strong> 一口南京饅頭 そぼろ餡掛け</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_5.jpg" alt="焼肴" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>焼肴</strong> 寒鰆柚庵焼き はじかみ 海老芋田楽 紅葉人参甘露</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_6.jpg" alt="台物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>台物</strong> ゆめポーク三種の冬霞鍋（白菜 白葱 水菜 茶榎茸 椎茸 人参 豆腐）</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_7.jpg" alt="油物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>油物</strong> 蓮根蟹真丈錦込み 天衣揚げ（丸十 平茸 青唐）</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_8.jpg" alt="食事" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>食事</strong> 牛肉と牛蒡の炊き込みご飯 香の物 赤出汁</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_6500_9.jpg" alt="水物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>水物</strong> みかんプリン 旬の果物</div>
+            </div>
+            <div class="food-kb-nav">
+              <span class="food-kb-counter">1 / 9</span>
+              <div class="food-kb-arrows">
+                <button type="button" class="food-kb-arrow" data-kb-prev aria-label="前の写真へ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="food-kb-arrow" data-kb-next aria-label="次の写真へ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -205,23 +307,23 @@
           <div class="zigzag-subtitle">KAISEKI 6500</div>
           <h3 class="zigzag-title">会席料理</h3>
           <p class="zigzag-desc">
-            四季折々の旬の食材を贅沢に使用した、全10品の会席コースです。<br>
-            大切なご接待やご慶事など、特別な日にふさわしい華やかなお料理をご堪能いただけます。
+            新春の旬材を贅沢に盛り込んだ、特選会席コースです。<br>
+            とちぎ和牛のすき鍋仕立やフォアグラ茶碗蒸し、蟹と白子真丈の天衣揚げなど、大切なご接待・新年会・ご慶事にふさわしい華やかなお料理をご堪能いただけます。
           </p>
           <div class="zigzag-menu detailed-menu">
-            <h4 style="color:#d32f2f; margin-top:0; margin-bottom:15px; font-size:1.1rem; text-align:center;">11月 霜月 おしながき</h4>
+            <h4 style="color:#d32f2f; margin-top:0; margin-bottom:15px; font-size:1.1rem; text-align:center;">1月 睦月 おしながき</h4>
             <dl>
-              <dt>箸附</dt><dd>花椰菜豆腐 美味出汁 とびこ キャビア 酢橘</dd>
-              <dt>前菜七種</dt><dd>諸子甘露煮 焼海老酪乳寄せ 赤蕪棒寿司 唐草卯<br>石橋牛蒡牛肉錦込み 穴子博多 鮟肝寄 黄身梵酢掛け</dd>
-              <dt>向附</dt><dd>季節の御造り</dd>
-              <dt>凌ぎ</dt><dd>一口南京饅頭 そぼろ餡掛け</dd>
-              <dt>焼肴</dt><dd>寒鰆柚庵焼き はじかみ 海老芋田楽 紅葉人参甘露</dd>
-              <dt>台物</dt><dd>ゆめポーク三種の冬霞鍋（白菜 白葱 水菜 茶榎茸 椎茸 人参 豆腐）</dd>
-              <dt>油物</dt><dd>蓮根蟹真丈錦込み 天衣揚げ（丸十 平茸 青唐）</dd>
-              <dt>食事</dt><dd>牛肉と牛蒡の炊き込みご飯</dd>
+              <dt>箸附</dt><dd>柚子胡麻豆腐 美味出汁<br>蒸し雲丹 とびこ 一文字柚子</dd>
+              <dt>前菜七種</dt><dd>二色玉子 数の子煮凝り 鶏と芹甘酒衣<br>烏賊蕗味噌焼 淡雪真丈 金時人参卵糖 金柑菊花寄せ</dd>
+              <dt>向附</dt><dd>季節の御造り あしらい一式</dd>
+              <dt>合肴</dt><dd>フォアグラ茶碗蒸し</dd>
+              <dt>焼肴</dt><dd>寒鰆利休焼き 寒椿百合根 はじかみ<br>雪輪大根風呂吹 慈姑煎餅</dd>
+              <dt>台物</dt><dd>とちぎ和牛 すき鍋仕立<br>白菜 白葱 春菊 葛切り 榎茸 椎茸 人参 焼豆腐</dd>
+              <dt>油物</dt><dd>白子真丈 蟹 天衣揚げ（南瓜 蓮根 青味）</dd>
+              <dt>食事</dt><dd>寒鰆と青葱と薄揚げの炊き込み御飯</dd>
               <dt>香の物</dt><dd>香の物</dd>
               <dt>留め椀</dt><dd>赤出汁</dd>
-              <dt>水物</dt><dd>みかんプリン 旬の果物</dd>
+              <dt>水物</dt><dd>林檎プリン 旬の果物</dd>
             </dl>
             <div style="text-align: right;"><span class="zigzag-price">6,500円</span></div>
           </div>
@@ -231,46 +333,55 @@
       <!-- Zigzag 2: Kaiseki 5500 -->
       <div class="zigzag-row reverse">
         <div class="zigzag-image">
-          <div class="auto-slider-container">
-            <div class="auto-slider-track" id="kaiseki-slider-5500">
-              <div class="slider-item">
-                <img src="images/nov_5500_0.jpg" alt="会席 5500円" class="slider-image" loading="lazy">
+          <div class="food-kb-wrap" data-kb-slider>
+            <div class="food-kb-slider">
+              <div class="food-kb-track">
+                <div class="food-kb-slide is-active">
+                  <img src="images/jan_5500_0.jpg" alt="1月 会席料理 5,500円">
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_1.jpg" alt="箸附">
+                  <div class="slider-caption"><strong>箸附</strong> 柚子胡麻豆腐 美味出汁 蒸し雲丹 とびこ 一文字柚子</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_2.jpg" alt="前菜五種">
+                  <div class="slider-caption"><strong>前菜五種</strong> 鶏と芹甘酒衣 烏賊蕗味噌焼 淡雪真丈 金時人参卵糖 金柑菊花寄せ</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_3.jpg" alt="向附">
+                  <div class="slider-caption"><strong>向附</strong> 季節の御造り あしらい一式</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_7.jpg" alt="合肴">
+                  <div class="slider-caption"><strong>合肴</strong> フォアグラ茶碗蒸し</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_5.jpg" alt="焼肴">
+                  <div class="slider-caption"><strong>焼肴</strong> 寒鰆利休焼き 寒椿百合根 はじかみ 雪輪大根風呂吹 慈姑煎餅</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_6.jpg" alt="台物">
+                  <div class="slider-caption"><strong>台物</strong> とちぎ県産 ゆめポーク霙鍋（白菜 白葱 春菊 榎茸 椎茸 人参 豆腐）</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_4.jpg" alt="油物">
+                  <div class="slider-caption"><strong>油物</strong> 白子真丈 海老 天衣揚げ（南瓜 蓮根 青味）</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_5500_8.jpg" alt="食事">
+                  <div class="slider-caption"><strong>食事</strong> 寒鰆と青葱と薄揚げの炊き込み御飯 赤出汁</div>
+                </div>
               </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_1.jpg" alt="箸附" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>箸附</strong> 花椰菜豆腐 美味出汁 とびこ キャビア 酢橘</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_2.jpg" alt="前菜五種" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>前菜五種</strong> 諸子甘露煮 焼海老酪乳寄せ 赤蕪棒寿司 唐草卯 鮟肝寄 黄身梵酢掛け</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_3.jpg" alt="向附" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>向附</strong> 季節の御造り あしらい一式</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_4.jpg" alt="凌ぎ" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>凌ぎ</strong> 一口南京饅頭 そぼろ餡掛け</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_5.jpg" alt="焼肴" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>焼肴</strong> 寒鰆味噌柚庵焼き はじかみ 海老芋田楽 紅葉人参甘露</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_6.jpg" alt="台物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>台物</strong> ゆめポーク二種の冬霞鍋（白菜 白葱 水菜 茶榎茸 椎茸 人参 豆腐）</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_7.jpg" alt="油物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>油物</strong> 蓮根蟹真丈錦込み 天衣揚げ（丸十 平茸 青唐）</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_8.jpg" alt="食事" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>食事</strong> 牛肉と牛蒡の炊き込みご飯 赤出汁</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_5500_9.jpg" alt="水物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>水物</strong> みかんプリン</div>
+            </div>
+            <div class="food-kb-nav">
+              <span class="food-kb-counter">1 / 9</span>
+              <div class="food-kb-arrows">
+                <button type="button" class="food-kb-arrow" data-kb-prev aria-label="前の写真へ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="food-kb-arrow" data-kb-next aria-label="次の写真へ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -279,22 +390,22 @@
           <div class="zigzag-subtitle">KAISEKI 5500</div>
           <h3 class="zigzag-title">会席料理</h3>
           <p class="zigzag-desc">
-            季節の素材を活かした全9品の会席コースです。<br>
-            ご家族のお集まりや親しい方とのご会食に、心温まるひとときを提供いたします。
+            質・量ともに満足度の高い、バランスの取れた会席コースです。<br>
+            フォアグラ茶碗蒸しやゆめポーク霙鍋、海老と白子真丈の天衣揚げなど、各種ご宴会や同窓会にも好評のメニューです。
           </p>
           <div class="zigzag-menu detailed-menu">
-            <h4 style="color:#d32f2f; margin-top:0; margin-bottom:15px; font-size:1.1rem; text-align:center;">11月 霜月 おしながき</h4>
+            <h4 style="color:#d32f2f; margin-top:0; margin-bottom:15px; font-size:1.1rem; text-align:center;">1月 睦月 おしながき</h4>
             <dl>
-              <dt>箸附</dt><dd>花椰菜豆腐 美味出汁 とびこ キャビア 酢橘</dd>
-              <dt>前菜五種</dt><dd>諸子甘露煮 焼海老酪乳寄せ<br>赤蕪棒寿司 唐草卯 鮟肝寄 黄身梵酢掛け</dd>
+              <dt>箸附</dt><dd>柚子胡麻豆腐 美味出汁<br>蒸し雲丹 とびこ 一文字柚子</dd>
+              <dt>前菜五種</dt><dd>鶏と芹甘酒衣 烏賊蕗味噌焼<br>淡雪真丈 金時人参卵糖 金柑菊花寄せ</dd>
               <dt>向附</dt><dd>季節の御造り あしらい一式</dd>
-              <dt>凌ぎ</dt><dd>一口南京饅頭 そぼろ餡掛け</dd>
-              <dt>焼肴</dt><dd>寒鰆味噌柚庵焼き はじかみ 海老芋田楽 紅葉人参甘露</dd>
-              <dt>台物</dt><dd>ゆめポーク二種の冬霞鍋（白菜 白葱 水菜 茶榎茸 椎茸 人参 豆腐）</dd>
-              <dt>油物</dt><dd>蓮根蟹真丈錦込み 天衣揚げ（丸十 平茸 青唐）</dd>
-              <dt>食事</dt><dd>牛肉と牛蒡の炊き込みご飯</dd>
+              <dt>合肴</dt><dd>フォアグラ茶碗蒸し</dd>
+              <dt>焼肴</dt><dd>寒鰆利休焼き 寒椿百合根 はじかみ<br>雪輪大根風呂吹 慈姑煎餅</dd>
+              <dt>台物</dt><dd>とちぎ県産 ゆめポーク霙鍋<br>白菜 白葱 春菊 榎茸 椎茸 人参 豆腐</dd>
+              <dt>油物</dt><dd>白子真丈 海老 天衣揚げ（南瓜 蓮根 青味）</dd>
+              <dt>食事</dt><dd>寒鰆と青葱と薄揚げの炊き込み御飯</dd>
               <dt>留め椀</dt><dd>赤出汁</dd>
-              <dt>水物</dt><dd>みかんプリン</dd>
+              <dt>水物</dt><dd>林檎プリン</dd>
             </dl>
             <div style="text-align: right;"><span class="zigzag-price">5,500円</span></div>
           </div>
@@ -304,42 +415,55 @@
       <!-- Zigzag 3: Kaiseki 4500 -->
       <div class="zigzag-row">
         <div class="zigzag-image">
-          <div class="auto-slider-container">
-            <div class="auto-slider-track" id="kaiseki-slider-4500">
-              <div class="slider-item">
-                <img src="images/nov_4500_0.jpg" alt="会席 4500円" class="slider-image" loading="lazy">
+          <div class="food-kb-wrap" data-kb-slider>
+            <div class="food-kb-slider">
+              <div class="food-kb-track">
+                <div class="food-kb-slide is-active">
+                  <img src="images/jan_4500_0.jpg" alt="1月 会席料理 4,500円">
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_1.jpg" alt="箸附">
+                  <div class="slider-caption"><strong>箸附</strong> わさび菜のお浸し 針柚子</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_2.jpg" alt="前菜五種">
+                  <div class="slider-caption"><strong>前菜五種</strong> 鶏と芹甘酒衣 烏賊蕗味噌焼 淡雪真丈 金時人参卵糖 金柑菊花寄せ</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_3.jpg" alt="向附">
+                  <div class="slider-caption"><strong>向附</strong> 季節の御造り あしらい一式</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_8.jpg" alt="焼肴">
+                  <div class="slider-caption"><strong>焼肴</strong> 寒鰆利休焼き 寒椿百合根 はじかみ 雪輪大根風呂吹 慈姑煎餅</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_5.jpg" alt="台物">
+                  <div class="slider-caption"><strong>台物</strong> とちぎ県産 鶏霙鍋（白菜 白葱 春菊 榎茸 椎茸 人参 豆腐）</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_4.jpg" alt="油物">
+                  <div class="slider-caption"><strong>油物</strong> 白子真丈 天衣揚げ（南瓜 蓮根 青味）</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_6.jpg" alt="食事">
+                  <div class="slider-caption"><strong>食事</strong> 寒鰆と青葱と薄揚げの炊き込み御飯 赤出汁</div>
+                </div>
+                <div class="food-kb-slide">
+                  <img src="images/jan_4500_7.jpg" alt="水物">
+                  <div class="slider-caption"><strong>水物</strong> 林檎プリン</div>
+                </div>
               </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_1.jpg" alt="箸附" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>箸附</strong> 菊菜のお浸し</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_2.jpg" alt="前菜五種" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>前菜五種</strong> 諸子甘露煮 焼海老酪乳寄せ 赤蕪棒寿司 唐草卯 鮟肝寄 黄身梵酢掛け</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_3.jpg" alt="向附" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>向附</strong> 季節の御造り あしらい一式</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_4.jpg" alt="焼肴" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>焼肴</strong> 寒鰆味噌柚庵焼き はじかみ 海老芋田楽 紅葉人参甘露</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_5.jpg" alt="台物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>台物</strong> ゆめポーク冬霞鍋（白菜 白葱 水菜 茶榎茸 椎茸 人参 豆腐）</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_6.jpg" alt="油物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>油物</strong> 蓮根蟹真丈錦込み 天衣揚げ（丸十 平茸 青唐）</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_7.jpg" alt="食事" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>食事</strong> 牛肉と牛蒡の炊き込みご飯 赤出汁</div>
-              </div>
-              <div class="slider-item">
-                <img src="images/nov_4500_8.jpg" alt="水物" class="slider-image" loading="lazy">
-                <div class="slider-caption"><strong>水物</strong> みかんプリン</div>
+            </div>
+            <div class="food-kb-nav">
+              <span class="food-kb-counter">1 / 9</span>
+              <div class="food-kb-arrows">
+                <button type="button" class="food-kb-arrow" data-kb-prev aria-label="前の写真へ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="food-kb-arrow" data-kb-next aria-label="次の写真へ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -348,21 +472,21 @@
           <div class="zigzag-subtitle">KAISEKI 4500</div>
           <h3 class="zigzag-title">会席料理</h3>
           <p class="zigzag-desc">
-            お気軽にお楽しみいただける全8品の会席コースです。<br>
-            ご友人とのランチやカジュアルなご宴会にぴったりな、彩り豊かなメニューです。
+            お気軽にお楽しみいただける会席コースです。<br>
+            寒鰆利休焼きやとちぎ県産鶏霙鍋など、冬から新春にかけての味わいを彩り豊かにご用意しました。
           </p>
           <div class="zigzag-menu detailed-menu">
-            <h4 style="color:#d32f2f; margin-top:0; margin-bottom:15px; font-size:1.1rem; text-align:center;">11月 霜月 おしながき</h4>
+            <h4 style="color:#d32f2f; margin-top:0; margin-bottom:15px; font-size:1.1rem; text-align:center;">1月 睦月 おしながき</h4>
             <dl>
-              <dt>箸附</dt><dd>菊菜のお浸し</dd>
-              <dt>前菜五種</dt><dd>諸子甘露煮 焼海老酪乳寄せ<br>赤蕪棒寿司 唐草卯 鮟肝寄 黄身梵酢掛け</dd>
+              <dt>箸附</dt><dd>わさび菜のお浸し 針柚子</dd>
+              <dt>前菜五種</dt><dd>鶏と芹甘酒衣 烏賊蕗味噌焼<br>淡雪真丈 金時人参卵糖 金柑菊花寄せ</dd>
               <dt>向附</dt><dd>季節の御造り あしらい一式</dd>
-              <dt>焼肴</dt><dd>寒鰆味噌柚庵焼き はじかみ 海老芋田楽 紅葉人参甘露</dd>
-              <dt>台物</dt><dd>ゆめポーク冬霞鍋（白菜 白葱 水菜 茶榎茸 椎茸 人参 豆腐）</dd>
-              <dt>油物</dt><dd>蓮根蟹真丈錦込み 天衣揚げ（丸十 平茸 青唐）</dd>
-              <dt>食事</dt><dd>牛肉と牛蒡の炊き込みご飯</dd>
+              <dt>焼肴</dt><dd>寒鰆利休焼き 寒椿百合根 はじかみ<br>雪輪大根風呂吹 慈姑煎餅</dd>
+              <dt>台物</dt><dd>とちぎ県産 鶏霙鍋<br>白菜 白葱 春菊 榎茸 椎茸 人参 豆腐</dd>
+              <dt>油物</dt><dd>白子真丈 天衣揚げ（南瓜 蓮根 青味）</dd>
+              <dt>食事</dt><dd>寒鰆と青葱と薄揚げの炊き込み御飯</dd>
               <dt>留め椀</dt><dd>赤出汁</dd>
-              <dt>水物</dt><dd>みかんプリン</dd>
+              <dt>水物</dt><dd>林檎プリン</dd>
             </dl>
             <div style="text-align: right;"><span class="zigzag-price">4,500円</span></div>
           </div>
@@ -378,66 +502,12 @@
           <div class="zigzag-subtitle">PARTY PLAN</div>
           <h3 class="zigzag-title">季節の大皿料理のご案内</h3>
           <p class="zigzag-desc">
-            秋の豊かな恵みを贅沢に盛り合わせた、彩り鮮やかな特製大皿コースをご用意しております。<br>
+            新年会・各種ご宴会におすすめの、大皿料理プランもご用意しております。<br>
             ※10名様以上のご予約でマイクロバス送迎無料！
           </p>
-          
-          <div class="plan-list">
-            <!-- 4000 Yen -->
-            <div class="plan-item" style="margin-bottom: 25px;">
-              <div class="plan-header" style="border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px;">
-                <div class="plan-name">大皿料理 <span class="plan-name-sub">【基本プラン】全6品</span></div>
-                <div class="plan-price" style="font-size: 1.3rem;">4,000円</div>
-              </div>
-              <ul style="list-style: none; padding-left: 0; font-size: 0.9rem; line-height: 1.6; color: #444;">
-                <li>・戻り鰹たたき</li>
-                <li>・生サーモンとアボカドサラダ</li>
-                <li>・豚バラと秋野菜の甘辛炒め</li>
-                <li>・秋鮭フライ</li>
-                <li>・鶏モモ肉の赤ワイン煮込み</li>
-                <li>・秋しらすと大葉のペペロンチーノ</li>
-              </ul>
-            </div>
-            
-            <!-- 4500 Yen -->
-            <div class="plan-item" style="margin-bottom: 25px;">
-              <div class="plan-header" style="border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px;">
-                <div class="plan-name">大皿料理 <span class="plan-name-sub">【デザート付】全7品</span></div>
-                <div class="plan-price" style="font-size: 1.3rem;">4,500円</div>
-              </div>
-              <ul style="list-style: none; padding-left: 0; font-size: 0.9rem; line-height: 1.6; color: #444;">
-                <li>・戻り鰹たたき</li>
-                <li>・生サーモンとアボカドサラダ</li>
-                <li>・豚バラと秋野菜の甘辛炒め</li>
-                <li>・秋鮭フライ</li>
-                <li>・鶏モモ肉の赤ワイン煮込み</li>
-                <li>・秋しらすと大葉のペペロンチーノ</li>
-                <li><span style="color:#c93a40; font-weight:bold;">・旬のフルーツ</span>（季節の厳選フルーツ盛り合わせ）</li>
-              </ul>
-            </div>
-
-            <!-- 5500 Yen -->
-            <div class="plan-item">
-              <div class="plan-header" style="border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px;">
-                <div class="plan-name">極 特選大皿料理 <span class="plan-name-sub">【特選特別プラン】全8品</span></div>
-                <div class="plan-price" style="font-size: 1.3rem;">5,500円</div>
-              </div>
-              <ul style="list-style: none; padding-left: 0; font-size: 0.9rem; line-height: 1.6; color: #444;">
-                <li>・戻り鰹たたき</li>
-                <li>・生サーモンとアボカドサラダ</li>
-                <li>・豚バラと秋野菜の甘辛炒め</li>
-                <li>・秋鮭フライ</li>
-                <li>・鶏モモ肉の赤ワイン煮込み</li>
-                <li>・秋しらすと大葉のペペロンチーノ</li>
-                <li><span style="color:#c93a40; font-weight:bold;">・握り寿司3種＆巻き寿司</span></li>
-                <li><span style="color:#c93a40; font-weight:bold;">・特選フルーツ3〜4種</span></li>
-              </ul>
-            </div>
-          </div>
-          
           <div class="plan-note-sm">
-            <strong>ドリンク飲み放題 ＋2,500円（税込）</strong><br>
-            最大150名様まで承ります。仕入れ状況や季節により、料理の内容が変更となる場合がございます。
+            <strong>新年会プラン（会席 4,500円～／大皿 4,000円～・飲み放題 ＋2,500円）</strong><br>
+            最大150名様まで承ります。詳しくは<a href="shinnenkai.html">新年会プラン詳細ページ</a>をご覧ください。
           </div>
         </div>
       </div>
@@ -463,8 +533,6 @@
           <li><a href="food.html">お料理</a></li>
           <li><a href="/plan.html">各プラン</a></li>
           <li><a href="celebration.html">お祝いプラン</a></li>
-          <li><a href="hoji.html">法事・法要のお食事</a></li>
-          <li><a href="kaishoku.html">個室会食・接待</a></li>
           <li><a href="bento.html">お届けお弁当</a></li>
           <li><a href="access.html">アクセス</a></li>
           <li><a href="contact.html">お問い合わせ</a></li>
@@ -492,45 +560,37 @@
     <a class="sc-form" href="/contact.html"><i class="fas fa-envelope" aria-hidden="true"></i>お問い合わせ</a>
   </div>
 
+  <script>
+    (function(){
+      document.querySelectorAll('[data-kb-slider]').forEach(function(wrap){
+        var track = wrap.querySelector('.food-kb-track');
+        var counter = wrap.querySelector('.food-kb-counter');
+        var prevBtn = wrap.querySelector('[data-kb-prev]');
+        var nextBtn = wrap.querySelector('[data-kb-next]');
+        if (!track) return;
+        var slides = Array.from(track.children);
+        var idx = 0, timer = null;
+        function goTo(n) {
+          var prevIdx = idx;
+          idx = (n + slides.length) % slides.length;
+          if (prevIdx === idx) return;
+          slides.forEach(function(s){ s.classList.remove('is-leaving'); });
+          slides[prevIdx].classList.remove('is-active');
+          slides[prevIdx].classList.add('is-leaving');
+          void slides[idx].offsetWidth;
+          slides[idx].classList.add('is-active');
+          if (counter) counter.textContent = (idx + 1) + ' / ' + slides.length;
+        }
+        function startTimer() {
+          clearInterval(timer);
+          timer = setInterval(function(){ goTo(idx + 1); }, 4500);
+        }
+        if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(idx - 1); startTimer(); });
+        if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(idx + 1); startTimer(); });
+        startTimer();
+      });
+    })();
+  </script>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
