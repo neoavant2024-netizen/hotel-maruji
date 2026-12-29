@@ -1560,7 +1560,8 @@ body.opening-lock { overflow: hidden; }
 }
 
 /* --- ヒーロースライダー --- */
-.hero-slider { position: relative; margin-top: 42px; height: clamp(560px, 84vh, 800px); overflow: hidden; background: #2b2420; }
+.hero-slider { position: relative; margin-top: 0; height: clamp(560px, 84vh, 800px); overflow: hidden; background: #2b2420; }
+.has-promo .hero-slider { margin-top: 42px; }
 .hs-track { position: absolute; inset: 0; }
 .hs-slide { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; color: #fff; text-decoration: none; overflow: hidden; }
 .hs-slide.is-active { opacity: 1; pointer-events: auto; }
@@ -1631,7 +1632,7 @@ body.opening-lock { overflow: hidden; }
   .hs-cta .btn-lg { padding: 0.8rem 1.1rem; font-size: 0.92rem; }
 }
 @media (max-width: 576px) {
-  .hero-slider { margin-top: 38px; }
+  .has-promo .hero-slider { margin-top: 38px; }
 }
 
 /* --- ホテル丸治 オリジナルチャットボット --- */
