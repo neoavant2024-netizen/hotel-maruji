@@ -1500,7 +1500,7 @@ ul {
 .season-head h2 { font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); margin: 0 0 0.4rem; }
 .season-head h2 span { display: block; font-size: 0.85rem; color: #8c7348; letter-spacing: 3px; margin-top: 0.3rem; }
 .season-head p { color: var(--color-text-light); font-size: 0.95rem; margin: 0; }
-.season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.season-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .season-card { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid #ece5d8; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(90, 74, 47, 0.12); text-decoration: none; color: inherit; transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .season-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(90, 74, 47, 0.22); }
 .season-card-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #f3ecdf; }
