@@ -65,6 +65,13 @@
 - 全35ページ：canonical・sitemap の突合・JSON-LD の解析・インラインのスクリプトの構文（node --check）・内部リンク切れ → 問題なし
 - 残りの軽い指摘：news_matsuri・news_sake の説明文が短い（25・30字）。celebration_chouju・hatsuzekku の説明文がやや長い（135字前後）
 
+## 2027-01-02 小さな直し（別端末の1月の献立の作り直しに合わせて）
+
+- food.html と food_january.html（別端末で1月の献立に作り直し）から、ボタン計測の部品 track.js・フッターの法事と個室会食へのリンク・拡張子なしの正規URLが外れていたので戻した
+- food.html の題名をラウンド2の「宇都宮の和食・会席料理｜月替わり3コース4,500円〜」に戻し、説明文は1月の料理名を入れた形にした
+- 今は food.html と food_january.html の本文が同じなので、food_january の canonical を /food に向け、sitemap から外した。11月は過去の献立になったので canonical を自分に戻し sitemap に戻した
+- **毎月の決まり**: 新しい月の献立を food.html に載せたら、同じ中身の food_月.html は canonical を /food に、前の月のページは canonical を自分に戻す。新しいページを作るときは track.js とフッターの2つのリンクを必ず入れる
+
 ## 次回以降のレベルアップ候補（優先順）
 
 1. **news_osechi 本文のテキスト化**: 現在ほぼ画像チラシのみでクロール対象テキストが無い。お品書き・価格・引き渡し日をチラシから正確に転記して本文に追加（恵方巻ページが良い見本）。※実在商品の内容は必ず元データから
