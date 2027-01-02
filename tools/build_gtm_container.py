@@ -10,7 +10,7 @@ ALL_PAGES = "2147479553"  # GTM 組み込みの「All Pages」トリガー
 EVENTS = ["tel_click", "contact_click", "line_click", "cta_click", "contact_form_submit", "generate_lead"]
 PARAMS = ["cta_type", "cta_area", "cta_label", "link_url", "form_type", "plan"]
 
-BASE = {"accountId": "0", "containerId": "0"}
+BASE = {"accountId": "6442506875", "containerId": "330697442"}
 
 
 def tpl(key, value):
@@ -76,11 +76,11 @@ container = {
     "exportFormatVersion": 2,
     "exportTime": "2026-12-21 00:00:00",
     "containerVersion": {
-        "path": "accounts/0/containers/0/versions/0",
+        "path": "accounts/6442506875/containers/330697442/versions/0",
         **BASE,
         "containerVersionId": "0",
-        "container": {"path": "accounts/0/containers/0", **BASE, "name": "maruji.info",
-                      "publicId": "GTM-XXXXXXX", "usageContext": ["WEB"]},
+        "container": {"path": "accounts/6442506875/containers/330697442", **BASE, "name": "maruji.info",
+                      "publicId": "GTM-W3ZZWT6Z", "usageContext": ["WEB"]},
         "tag": tags,
         "trigger": triggers,
         "variable": variables,

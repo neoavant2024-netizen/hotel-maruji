@@ -2,24 +2,24 @@
   "exportFormatVersion": 2,
   "exportTime": "2026-12-21 00:00:00",
   "containerVersion": {
-    "path": "accounts/0/containers/0/versions/0",
-    "accountId": "0",
-    "containerId": "0",
+    "path": "accounts/6442506875/containers/330697442/versions/0",
+    "accountId": "6442506875",
+    "containerId": "330697442",
     "containerVersionId": "0",
     "container": {
-      "path": "accounts/0/containers/0",
-      "accountId": "0",
-      "containerId": "0",
+      "path": "accounts/6442506875/containers/330697442",
+      "accountId": "6442506875",
+      "containerId": "330697442",
       "name": "maruji.info",
-      "publicId": "GTM-XXXXXXX",
+      "publicId": "GTM-W3ZZWT6Z",
       "usageContext": [
         "WEB"
       ]
     },
     "tag": [
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "tagId": "1",
         "name": "GA4 - Googleタグ（全ページ）",
         "type": "googtag",
@@ -42,8 +42,8 @@
         }
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "tagId": "2",
         "name": "GA4 - 予約導線のボタン計測",
         "type": "gaawe",
@@ -172,8 +172,8 @@
         }
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "tagId": "3",
         "name": "Microsoft Clarity（全ページ）",
         "type": "html",
@@ -203,8 +203,8 @@
     ],
     "trigger": [
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "triggerId": "10",
         "name": "CE - 予約導線のボタン",
         "type": "CUSTOM_EVENT",
@@ -229,8 +229,8 @@
     ],
     "variable": [
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "variableId": "20",
         "name": "DLV - cta_type",
         "type": "v",
@@ -253,8 +253,8 @@
         ]
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "variableId": "21",
         "name": "DLV - cta_area",
         "type": "v",
@@ -277,8 +277,8 @@
         ]
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "variableId": "22",
         "name": "DLV - cta_label",
         "type": "v",
@@ -301,8 +301,8 @@
         ]
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "variableId": "23",
         "name": "DLV - link_url",
         "type": "v",
@@ -325,8 +325,8 @@
         ]
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "variableId": "24",
         "name": "DLV - form_type",
         "type": "v",
@@ -349,8 +349,8 @@
         ]
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "variableId": "25",
         "name": "DLV - plan",
         "type": "v",
@@ -375,32 +375,32 @@
     ],
     "builtInVariable": [
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "type": "EVENT",
         "name": "Event"
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "type": "PAGE_URL",
         "name": "Page URL"
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "type": "PAGE_HOSTNAME",
         "name": "Page Hostname"
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "type": "PAGE_PATH",
         "name": "Page Path"
       },
       {
-        "accountId": "0",
-        "containerId": "0",
+        "accountId": "6442506875",
+        "containerId": "330697442",
         "type": "REFERRER",
         "name": "Referrer"
       }

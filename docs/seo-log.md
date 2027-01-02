@@ -72,6 +72,11 @@
 - 今は food.html と food_january.html の本文が同じなので、food_january の canonical を /food に向け、sitemap から外した。11月は過去の献立になったので canonical を自分に戻し sitemap に戻した
 - **毎月の決まり**: 新しい月の献立を food.html に載せたら、同じ中身の food_月.html は canonical を /food に、前の月のページは canonical を自分に戻す。新しいページを作るときは track.js とフッターの2つのリンクを必ず入れる
 
+## 2027-01-02 GTM（GTM-W3ZZWT6Z）を全36ページに設置
+
+- GA4 と Clarity は GTM からの配信に切り替え、直接埋め込みは外した。お問い合わせは送信後に https://maruji.info/thanks へ移る
+- 新しいページには直接埋め込みの GA4・Clarity を入れない。`python tools/gtm_install.py GTM-W3ZZWT6Z` で設置する（くわしくは measurement/計測設定手順.md）
+
 ## 次回以降のレベルアップ候補（優先順）
 
 1. **news_osechi 本文のテキスト化**: 現在ほぼ画像チラシのみでクロール対象テキストが無い。お品書き・価格・引き渡し日をチラシから正確に転記して本文に追加（恵方巻ページが良い見本）。※実在商品の内容は必ず元データから
